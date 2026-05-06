@@ -1,4 +1,4 @@
-function calcularMedia (array: number[]): number {
+export function calcularMedia (array: number[]): number {
     if (array.length === 0) {
         return 0;
     }
@@ -9,7 +9,7 @@ function calcularMedia (array: number[]): number {
     return suma / array.length;
 }
 
-function calcularMediana (array: number[]): number {
+export function calcularMediana (array: number[]): number {
     if (array.length === 0) {
         return 0;
     }
@@ -22,7 +22,7 @@ function calcularMediana (array: number[]): number {
     }
 }
 
-function filtrarAtipicos(array: number[], limite: number): number[] {
+export function filtrarAtipicos(array: number[], limite: number): number[] {
     if (array.length === 0) {
         return [];
     }
@@ -30,7 +30,7 @@ function filtrarAtipicos(array: number[], limite: number): number[] {
     const media = calcularMedia(array);
 
     const varianza =
-        array.reduce((acum, valor) => acum + (valor - media) ** 2, 0) / array.length;¿
+        array.reduce((acum, valor) => acum + (valor - media) ** 2, 0) / array.length;
     const desviacion = Math.sqrt(varianza);
 
     // Si todos los valores son iguales, no hay atípicos
@@ -41,3 +41,4 @@ function filtrarAtipicos(array: number[], limite: number): number[] {
     const umbral = limite * desviacion;
     return array.filter((valor) => Math.abs(valor - media) > umbral);
 }
+
