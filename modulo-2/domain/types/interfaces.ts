@@ -19,18 +19,16 @@ interface matriculaSuspendida {estado: 'suspendida';}
     
 type EstadoMatricula = matriculaActiva | matriculaInactiva | matriculaSuspendida;
 
-function generarReporte(estado: EstadoMatricula){
+function generarReporte(estado: EstadoMatricula): string{
     switch(estado.estado){
         case 'activa':
             return 'La matrícula se encuentra activa';
-            break;
         case 'inactiva':
             return 'La matrícula se encuentra inactiva';
-            break;
         case 'suspendida':
             return 'La matrícula se encuentra suspendida';
-            break;
         default:
-            throw new Error('Usted no se encuentra matriculado');
+            const estadoNoCubierto: never = estado;
+            return estadoNoCubierto;
     }
 }
